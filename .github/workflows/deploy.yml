@@ -9,6 +9,12 @@ on:
     - cron: "5 * * * *"
   workflow_dispatch:
 
+# ⚠️ GitHub disables `schedule:` triggers after 60 days with no commits to the
+# repo (warning email arrived 2026-10-01; last commit was 2026-08-08). The redirect
+# only stays fresh while this cron runs, so if that email shows up again, push
+# any commit to main (or click "keep enabled" on the Actions → workflows page).
+# Last keepalive commit: 2026-10-01.
+
 permissions:
   contents: read
   pages: write
