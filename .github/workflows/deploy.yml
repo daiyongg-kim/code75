@@ -7,13 +7,13 @@ on:
     # Hourly at :05 UTC. LeetCode rolls the daily challenge at 00:00 UTC,
     # and GitHub's cron can be delayed several minutes under load.
     - cron: "5 * * * *"
+    # Weekly keepalive (see note below).
+    - cron: "30 6 * * 1"
   workflow_dispatch:
 
-# ⚠️ GitHub disables `schedule:` triggers after 60 days with no commits to the
-# repo (warning email arrived 2026-10-01; last commit was 2026-08-08). The redirect
-# only stays fresh while this cron runs, so if that email shows up again, push
-# any commit to main (or click "keep enabled" on the Actions → workflows page).
-# Last keepalive commit: 2026-10-01.
+# GitHub disables `schedule:` triggers after 60 days with no repo activity
+# (happened 2026-10-01 and again 2026-11-30). The weekly keepalive job calls
+# the "enable workflow" API, which resets that inactivity timer without commits.
 
 permissions:
   contents: read
@@ -38,6 +38,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
+
+  keepalive:
+    if: github.event.schedule == '30 6 * * 1'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/deploy.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   deploy:
     environment:
