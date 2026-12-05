@@ -1,4 +1,4 @@
-# Code 75 — leetcode.thedailyutils.com
+# Code 75 — leetcode.daiyongkim.com (leetcode.thedailyutils.com redirects here)
 
 Practice the LeetCode 75 study plan in Python, in the browser. Static Astro site;
 user code runs in a Pyodide Web Worker, progress lives in localStorage. Unofficial —

@@ -4,7 +4,7 @@
 
 ## 2026-12-04 — GitHub 로그인 + 진도 동기화 (Cloudflare Worker + D1)
 - **요청**: 내 진도를 맥북·맥미니·아이폰 어디서든 이어서 보기 — 로그인 + 진도 저장 서버.
-- **결과**: `worker/`(code75-api, `leetcode-api.thedailyutils.com`, D1 `code75`) — GitHub OAuth(공개 프로필만), 세션 토큰은 해시만 저장, `/sync`(solved 합집합·코드 최신 우선)·`PUT /progress/:slug`. 사이트: 헤더 Sign in/아바타, `src/lib/sync.ts`, progress.ts 에 타임스탬프·리셋 기록, 개인정보 페이지 갱신. 로컬(wrangler dev + Playwright)에서 두 기기 동기화·로그아웃·비로그인 확인, 기존 e2e 회귀 통과. **배포 대기**: wrangler login, GitHub OAuth App, D1 생성.
+- **결과**: `worker/`(code75-api, `leetcode-api.thedailyutils.com`, D1 `code75`) — GitHub OAuth(공개 프로필만), 세션 토큰은 해시만 저장, `/sync`(solved 합집합·코드 최신 우선)·`PUT /progress/:slug`. 사이트: 헤더 Sign in/아바타, `src/lib/sync.ts`, progress.ts 에 타임스탬프·리셋 기록, 개인정보 페이지 갱신. 로컬(wrangler dev + Playwright)에서 두 기기 동기화·로그아웃·비로그인 확인, 기존 e2e 회귀 통과. **배포 대기**: wrangler login, GitHub OAuth App, D1 생성. 도메인: 사용자 결정으로 `leetcode.daiyongkim.com` 을 본 주소로 유지, `leetcode.thedailyutils.com` 은 Cloudflare Redirect Rule 그대로(canonical·sitemap 을 daiyongkim 으로 변경).
 
 ## 2026-11-30 — Scheduled workflow auto-disabled again → weekly API keepalive
 - **요청**: GitHub 메일 "Build & Deploy daily redirect workflow has been disabled" (60일 비활성).
