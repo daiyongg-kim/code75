@@ -1,0 +1,12 @@
+{
+  "fn": "kidsWithCandies",
+  "kind": "return",
+  "params": [
+    "candies",
+    "extraCandies"
+  ],
+  "hints": [
+    "Find the current maximum once.",
+    "Kid i qualifies exactly when candies[i] + extraCandies >= that maximum."
+  ]
+}

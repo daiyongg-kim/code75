@@ -1,3 +1,7 @@
+## 2026-12-04 — Daily redirect → Code 75 (LeetCode 75 practice site) + admin editor
+- **요청**: leetcode.thedailyutils.com 을 오늘의 문제 리다이렉트 대신 LeetCode 75 를 브라우저에서 푸는 공개 사이트로. 문제를 직접 고칠 관리자 편집 기능도.
+- **결과**: daily 빌드·cron·keepalive 삭제. Astro 7 + React + CodeMirror 6 + Pyodide(v314.0.8, Web Worker, 시간 초과 시 worker 종료). 75문제 카탈로그, 1단계 10문제(Array/String 9 + Move Zeroes) — 설명·테스트는 자체 작성, 문제당 20~22개 테스트(공개 3), `gen-tests.py --check` 10/10. 진도·코드 localStorage. `/admin/`: GitHub fine-grained 토큰으로 문제 파일 로드·편집·Fill/Check(브라우저 Pyodide)·한 커밋 저장. CI 가 배포 전 check. Playwright 로 Run/Submit/오답/무한루프/새로고침/진도/모바일(375px) 확인, reference 미노출 확인.
+
 ## 2026-11-30 — Scheduled workflow auto-disabled again → weekly API keepalive
 - **요청**: GitHub 메일 "Build & Deploy daily redirect workflow has been disabled" (60일 비활성).
 - **결과**: 워크플로 재활성(`gh workflow enable`). 10/1 빈 커밋으로 넘긴 뒤 60일 만에 재발 → `deploy.yml` 에 주 1회(월 06:30 UTC) `keepalive` 잡 추가: `actions: write` 토큰으로 enable API 호출 → 커밋 없이 비활성 타이머 초기화.

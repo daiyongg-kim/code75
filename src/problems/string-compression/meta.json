@@ -1,0 +1,12 @@
+{
+  "fn": "compress",
+  "kind": "inplace_prefix",
+  "arg": 0,
+  "params": [
+    "chars"
+  ],
+  "hints": [
+    "Use a read pointer to find each group and a write pointer to overwrite chars in place.",
+    "Counts of 10 or more take several characters: write str(count) one digit at a time."
+  ]
+}

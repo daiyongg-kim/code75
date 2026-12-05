@@ -1,0 +1,164 @@
+{
+ "cases": [
+  {
+   "args": [
+    "XYXYXY",
+    "XYXY"
+   ],
+   "public": true,
+   "expected": "XY"
+  },
+  {
+   "args": [
+    "AAA",
+    "AA"
+   ],
+   "public": true,
+   "expected": "A"
+  },
+  {
+   "args": [
+    "CODE",
+    "DOGS"
+   ],
+   "public": true,
+   "expected": ""
+  },
+  {
+   "args": [
+    "A",
+    "A"
+   ],
+   "public": false,
+   "expected": "A"
+  },
+  {
+   "args": [
+    "AB",
+    "ABAB"
+   ],
+   "public": false,
+   "expected": "AB"
+  },
+  {
+   "args": [
+    "ABAB",
+    "BABA"
+   ],
+   "public": false,
+   "expected": ""
+  },
+  {
+   "args": [
+    "ABCABC",
+    "ABC"
+   ],
+   "public": false,
+   "expected": "ABC"
+  },
+  {
+   "args": [
+    "AAAAAA",
+    "AAAA"
+   ],
+   "public": false,
+   "expected": "AA"
+  },
+  {
+   "args": [
+    "ABCD",
+    "ABCDABCDX"
+   ],
+   "public": false,
+   "expected": ""
+  },
+  {
+   "args": [
+    "bbbbbbbb",
+    "bbbbbbbbb"
+   ],
+   "public": false,
+   "expected": "b"
+  },
+  {
+   "args": [
+    "aaaaaaaa",
+    "aa"
+   ],
+   "public": false,
+   "expected": "aa"
+  },
+  {
+   "args": [
+    "bbbbbbbbbb",
+    "bbbbbbbb"
+   ],
+   "public": false,
+   "expected": "bb"
+  },
+  {
+   "args": [
+    "aaaaaa",
+    "aaaaaa"
+   ],
+   "public": false,
+   "expected": "aaaaaa"
+  },
+  {
+   "args": [
+    "bbb",
+    "bbbbb"
+   ],
+   "public": false,
+   "expected": "b"
+  },
+  {
+   "args": [
+    "aaaaaaaaa",
+    "aaaaaaaaaaaa"
+   ],
+   "public": false,
+   "expected": "aaa"
+  },
+  {
+   "args": [
+    "aaaa",
+    "aa"
+   ],
+   "public": false,
+   "expected": "aa"
+  },
+  {
+   "args": [
+    "bbbbbbbbbbbbbbbbbbbbbbbb",
+    "bbbbbbbbbbbbbbbbbb"
+   ],
+   "public": false,
+   "expected": "bbbbbb"
+  },
+  {
+   "args": [
+    "b",
+    "bb"
+   ],
+   "public": false,
+   "expected": "b"
+  },
+  {
+   "args": [
+    "aaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaa"
+   ],
+   "public": false,
+   "expected": "aaaaaa"
+  },
+  {
+   "args": [
+    "abaaabaaabaaabaaabaaabaaabaaabaaabaaabaaabaaabaa",
+    "abaaabaaabaaabaaabaaabaaabaaabaaabaaabaa"
+   ],
+   "public": false,
+   "expected": "abaaabaa"
+  }
+ ]
+}

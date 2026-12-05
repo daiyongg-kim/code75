@@ -1,0 +1,12 @@
+{
+  "fn": "mergeAlternately",
+  "kind": "return",
+  "params": [
+    "word1",
+    "word2"
+  ],
+  "hints": [
+    "Walk both strings with one index and append a character from each while both still have characters.",
+    "When one string runs out, the rest of the other one goes on the end unchanged."
+  ]
+}

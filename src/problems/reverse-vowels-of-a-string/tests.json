@@ -1,0 +1,144 @@
+{
+ "cases": [
+  {
+   "args": [
+    "sunrise"
+   ],
+   "public": true,
+   "expected": "senrisu"
+  },
+  {
+   "args": [
+    "Programming"
+   ],
+   "public": true,
+   "expected": "Prigrammong"
+  },
+  {
+   "args": [
+    "rhythm"
+   ],
+   "public": true,
+   "expected": "rhythm"
+  },
+  {
+   "args": [
+    "a"
+   ],
+   "public": false,
+   "expected": "a"
+  },
+  {
+   "args": [
+    "aA"
+   ],
+   "public": false,
+   "expected": "Aa"
+  },
+  {
+   "args": [
+    "AEIOU"
+   ],
+   "public": false,
+   "expected": "UOIEA"
+  },
+  {
+   "args": [
+    "b, a!"
+   ],
+   "public": false,
+   "expected": "b, a!"
+  },
+  {
+   "args": [
+    " "
+   ],
+   "public": false,
+   "expected": " "
+  },
+  {
+   "args": [
+    "Ui"
+   ],
+   "public": false,
+   "expected": "iU"
+  },
+  {
+   "args": [
+    "akAgmxSPjszQasdQvjfYNvavjXtF !CPiOlLq"
+   ],
+   "public": false,
+   "expected": "OkigmxSPjszQasdQvjfYNvavjXtF !CPAalLq"
+  },
+  {
+   "args": [
+    "CpcDTj.diZTRxfVeOPGdGHl ujFVqQKF.O "
+   ],
+   "public": false,
+   "expected": "CpcDTj.dOZTRxfVuOPGdGHl ejFVqQKF.i "
+  },
+  {
+   "args": [
+    "GQU ! xZJtoGjoEgNQNrgrWTGOdibtLicpp"
+   ],
+   "public": false,
+   "expected": "GQi ! xZJtiGjOEgNQNrgrWTGodobtLUcpp"
+  },
+  {
+   "args": [
+    "tQYKrxTod.peZdQoPMbLRLBoOhfhduUHY"
+   ],
+   "public": false,
+   "expected": "tQYKrxTUd.puZdQOPMbLRLBoohfhdeoHY"
+  },
+  {
+   "args": [
+    "Vboqc.gZpveqasFFYMgmnQg"
+   ],
+   "public": false,
+   "expected": "Vbaqc.gZpveqosFFYMgmnQg"
+  },
+  {
+   "args": [
+    "QEpPYxaQGwSUTuGVfZNzHvNCwAIjoRhz!dhqDuVqOOyO!ifi,qyhcsLni"
+   ],
+   "public": false,
+   "expected": "QipPYxiQGwSiTOGVfZNzHvNCwOOjuRhz!dhqDoVqIAyu!Ufa,qyhcsLnE"
+  },
+  {
+   "args": [
+    "voYAEhMDQiUjGlqcIWmmwZDToTKea  HpU.IUEDEFOnfx,smUfFOeKUzwmExilAVbgk"
+   ],
+   "public": false,
+   "expected": "vAYiEhMDQUejGlqcOWmmwZDTUTKOE  HpE.UIUDaFenfx,smofFIUKizwmExAloVbgk"
+  },
+  {
+   "args": [
+    "uvfiLoBfBCe,MkkRxsVBffXzzOBZkDRhwnMxlig"
+   ],
+   "public": false,
+   "expected": "ivfOLeBfBCo,MkkRxsVBffXzziBZkDRhwnMxlug"
+  },
+  {
+   "args": [
+    "maxsy"
+   ],
+   "public": false,
+   "expected": "maxsy"
+  },
+  {
+   "args": [
+    "omPuRGWLQndjbVAXV!FgXbwpjawJBRfaxveK.BnrdMHjCBUx,cvOw ,SjIaDeEsCjEGtgOL"
+   ],
+   "public": false,
+   "expected": "OmPERGWLQndjbVEXV!FgXbwpjewJBRfaxvIK.BnrdMHjCBOx,cvUw ,SjeaDaAsCjuGtgoL"
+  },
+  {
+   "args": [
+    "Q.tGYDi"
+   ],
+   "public": false,
+   "expected": "Q.tGYDi"
+  }
+ ]
+}

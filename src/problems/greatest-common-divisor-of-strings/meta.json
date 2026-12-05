@@ -1,0 +1,12 @@
+{
+  "fn": "gcdOfStrings",
+  "kind": "return",
+  "params": [
+    "str1",
+    "str2"
+  ],
+  "hints": [
+    "If a common divisor exists, then str1 + str2 must equal str2 + str1.",
+    "When it does, the longest divisor has length gcd(len(str1), len(str2))."
+  ]
+}

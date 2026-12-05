@@ -1,0 +1,11 @@
+{
+  "fn": "reverseVowels",
+  "kind": "return",
+  "params": [
+    "s"
+  ],
+  "hints": [
+    "Use two pointers, one from each end, that skip over consonants.",
+    "Vowels can be upper or lower case."
+  ]
+}

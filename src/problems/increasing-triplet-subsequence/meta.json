@@ -1,0 +1,11 @@
+{
+  "fn": "increasingTriplet",
+  "kind": "return",
+  "params": [
+    "nums"
+  ],
+  "hints": [
+    "Keep the smallest value seen so far, and the smallest value that has something smaller before it.",
+    "Any number bigger than that second value completes a triplet."
+  ]
+}

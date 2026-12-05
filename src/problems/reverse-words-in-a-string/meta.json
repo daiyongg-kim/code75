@@ -1,0 +1,11 @@
+{
+  "fn": "reverseWords",
+  "kind": "return",
+  "params": [
+    "s"
+  ],
+  "hints": [
+    "Python's str.split() with no argument already drops extra spaces.",
+    "Try it without split as well: scan from the right and collect each word."
+  ]
+}

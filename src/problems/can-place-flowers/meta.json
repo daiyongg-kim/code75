@@ -1,0 +1,12 @@
+{
+  "fn": "canPlaceFlowers",
+  "kind": "return",
+  "params": [
+    "flowerbed",
+    "n"
+  ],
+  "hints": [
+    "Go left to right. A spot works if it is empty and both neighbours (or the edge) are empty.",
+    "Plant greedily as soon as a spot works; planting early never makes things worse."
+  ]
+}

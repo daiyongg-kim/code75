@@ -1,0 +1,11 @@
+{
+  "fn": "productExceptSelf",
+  "kind": "return",
+  "params": [
+    "nums"
+  ],
+  "hints": [
+    "The answer at i is (product of everything to the left) x (product of everything to the right).",
+    "Fill the result with left products in one pass, then multiply in right products walking backwards."
+  ]
+}

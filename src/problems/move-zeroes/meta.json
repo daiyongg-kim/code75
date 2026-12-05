@@ -1,0 +1,12 @@
+{
+  "fn": "moveZeroes",
+  "kind": "inplace",
+  "arg": 0,
+  "params": [
+    "nums"
+  ],
+  "hints": [
+    "Keep a write position for the next non-zero value.",
+    "Copy non-zeros forward, then fill the rest with zeros (or swap as you go)."
+  ]
+}

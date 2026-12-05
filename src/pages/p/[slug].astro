@@ -1,0 +1,120 @@
+---
+import { marked } from 'marked'
+import Base from '../../layouts/Base.astro'
+import Workspace from '../../components/Workspace'
+import { PROBLEMS, judgeSpec, type Problem } from '../../lib/problems'
+import { leetcodeUrl } from '../../lib/catalog'
+
+export function getStaticPaths() {
+  return PROBLEMS.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { problem: p, prev: PROBLEMS[i - 1], next: PROBLEMS[i + 1] },
+  }))
+}
+
+interface Props { problem: Problem; prev?: Problem; next?: Problem }
+const { problem: p, prev, next } = Astro.props
+const html = marked.parse(p.description) as string
+const examples = p.cases.filter((c) => c.public)
+const firstLine = p.description.split('\n').find((l) => l.trim())?.replace(/[`*]/g, '') ?? ''
+const summary = firstLine.length > 150 ? firstLine.slice(0, 147) + '…' : firstLine
+const show = (v: unknown) => JSON.stringify(v)
+---
+<Base title={`${p.order}. ${p.title} — Python practice | Code 75`} description={`${summary} Solve it in Python in your browser and run the tests.`} wide>
+  <div class="layout">
+    <article class="problem">
+      <a class="back" href="/">← All problems</a>
+      <h1>{p.order}. {p.title}</h1>
+      <div class="meta">
+        <span class:list={['chip', p.difficulty]}>{p.difficulty}</span>
+        <span class="cat">{p.category}</span>
+        <a href={leetcodeUrl(p.slug)} rel="noopener" target="_blank">Original on LeetCode ↗</a>
+      </div>
+      <div class="body" set:html={html} />
+
+      <h2>Examples</h2>
+      {examples.map((c, i) => (
+        <div class="example">
+          <div class="ex-title">Example {i + 1}</div>
+          <pre>{`Input:  ${c.args.map((a, j) => `${p.meta.params[j] ?? `arg${j + 1}`} = ${show(a)}`).join(', ')}\nOutput: ${show(c.expected)}`}</pre>
+        </div>
+      ))}
+
+      {p.meta.hints?.length ? (
+        <>
+          <h2>Hints</h2>
+          {p.meta.hints.map((h, i) => (
+            <details class="hint"><summary>Hint {i + 1}</summary><p set:html={marked.parseInline(h) as string} /></details>
+          ))}
+        </>
+      ) : null}
+
+      <nav class="pager">
+        {prev ? <a href={`/p/${prev.slug}/`}>← {prev.title}</a> : <span />}
+        {next ? <a href={`/p/${next.slug}/`}>{next.title} →</a> : <span />}
+      </nav>
+    </article>
+
+    <section class="work">
+      <Workspace
+        client:load
+        slug={p.slug}
+        starter={p.starter}
+        params={p.meta.params}
+        spec={judgeSpec(p)}
+        nextHref={next ? `/p/${next.slug}/` : undefined}
+      />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0; min-height: calc(100vh - 54px); }
+  .problem { padding: 22px 28px 40px; border-right: 1px solid var(--border); overflow-y: auto; max-height: calc(100vh - 54px); position: sticky; top: 54px; }
+  .work { padding: 16px; min-width: 0; }
+  .back { font-size: 13px; color: var(--muted); }
+  h1 { font-size: 24px; line-height: 1.25; margin: 10px 0 10px; letter-spacing: -0.01em; }
+  h2 { font-size: 15px; margin: 26px 0 10px; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; margin-bottom: 18px; }
+  .cat { color: var(--muted); }
+  .body :global(p) { margin: 0 0 12px; }
+  .body :global(ul) { padding-left: 20px; margin: 6px 0 12px; }
+  .body :global(li) { margin: 3px 0; }
+  .example { margin-bottom: 12px; }
+  .ex-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+  .example pre { white-space: pre-wrap; word-break: break-word; }
+  .hint { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; background: var(--surface); }
+  .hint summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+  .hint p { margin: 8px 0 2px; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; font-size: 13px; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .problem { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--border); padding: 18px 16px 24px; }
+    .work { padding: 12px; }
+  }
+</style>
+
+<style is:global>
+  .ws { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .ws-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .ws-lang { font-size: 12px; font-weight: 600; color: var(--muted); padding: 0 6px; }
+  .ws-spacer { flex: 1; }
+  .ws-editor { min-height: 340px; }
+  .ws-editor .cm-editor { height: 100%; }
+  .ws-out { border-top: 1px solid var(--border); padding: 12px 14px 16px; min-height: 140px; }
+  .ws-hint { color: var(--muted); font-size: 13px; margin: 0; }
+  .verdict h3 { margin: 0 0 4px; font-size: 18px; }
+  .verdict p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .verdict.ok h3, .verdict-line.ok { color: var(--ok); }
+  .verdict.bad h3, .verdict-line.bad { color: var(--bad); }
+  .verdict-line { font-weight: 700; margin-bottom: 8px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab { font: 600 12px inherit; font-family: inherit; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 7px; padding: 4px 10px; cursor: pointer; }
+  .tab[aria-selected='true'] { border-color: var(--text); }
+  .tab.ok { color: var(--ok); }
+  .tab.bad { color: var(--bad); }
+  .case { display: grid; gap: 8px; }
+  .kv span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  .kv pre { white-space: pre-wrap; word-break: break-word; }
+  .kv pre.err { color: var(--bad); }
+</style>

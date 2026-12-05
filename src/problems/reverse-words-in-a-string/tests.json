@@ -1,0 +1,144 @@
+{
+ "cases": [
+  {
+   "args": [
+    "practice makes progress"
+   ],
+   "public": true,
+   "expected": "progress makes practice"
+  },
+  {
+   "args": [
+    "   leading and trailing  "
+   ],
+   "public": true,
+   "expected": "trailing and leading"
+  },
+  {
+   "args": [
+    "one   two  three"
+   ],
+   "public": true,
+   "expected": "three two one"
+  },
+  {
+   "args": [
+    "solo"
+   ],
+   "public": false,
+   "expected": "solo"
+  },
+  {
+   "args": [
+    "  x  "
+   ],
+   "public": false,
+   "expected": "x"
+  },
+  {
+   "args": [
+    "a b c d"
+   ],
+   "public": false,
+   "expected": "d c b a"
+  },
+  {
+   "args": [
+    "  ws6x   DF  Dg UsQlLxJ  ij   3lU3l  vAd "
+   ],
+   "public": false,
+   "expected": "vAd 3lU3l ij UsQlLxJ Dg DF ws6x"
+  },
+  {
+   "args": [
+    "   igvX   0QhWYFA   BWLT  ZgR1  JdtRP0Em n0ZS W   cSW5SFe   "
+   ],
+   "public": false,
+   "expected": "cSW5SFe W n0ZS JdtRP0Em ZgR1 BWLT 0QhWYFA igvX"
+  },
+  {
+   "args": [
+    " hh   QGvrCqc9  fTGKa  VU   IUQtCKb "
+   ],
+   "public": false,
+   "expected": "IUQtCKb VU fTGKa QGvrCqc9 hh"
+  },
+  {
+   "args": [
+    " opYPAVdn   e e   6 S2rT0lMx 4HkR   JP  "
+   ],
+   "public": false,
+   "expected": "JP 4HkR S2rT0lMx 6 e e opYPAVdn"
+  },
+  {
+   "args": [
+    " 8iwImgj   "
+   ],
+   "public": false,
+   "expected": "8iwImgj"
+  },
+  {
+   "args": [
+    " Pq91TwDP d86J  8o  AZuX2A   "
+   ],
+   "public": false,
+   "expected": "AZuX2A 8o d86J Pq91TwDP"
+  },
+  {
+   "args": [
+    "   qyuAzl  iI  l8riC  znhNF  ObOJP   SoOM   "
+   ],
+   "public": false,
+   "expected": "SoOM ObOJP znhNF l8riC iI qyuAzl"
+  },
+  {
+   "args": [
+    " UMUJ   t   J   Dq nmn NgR8SOQ  0Eq2  Y4  "
+   ],
+   "public": false,
+   "expected": "Y4 0Eq2 NgR8SOQ nmn Dq J t UMUJ"
+  },
+  {
+   "args": [
+    "  dYoH   yodEvdbH  di4tlaE7"
+   ],
+   "public": false,
+   "expected": "di4tlaE7 yodEvdbH dYoH"
+  },
+  {
+   "args": [
+    "   e7G   UPRC Cg21   "
+   ],
+   "public": false,
+   "expected": "Cg21 UPRC e7G"
+  },
+  {
+   "args": [
+    "   kEoCnp6   "
+   ],
+   "public": false,
+   "expected": "kEoCnp6"
+  },
+  {
+   "args": [
+    " z  6w   U4aSkr   "
+   ],
+   "public": false,
+   "expected": "U4aSkr 6w z"
+  },
+  {
+   "args": [
+    "   1uDHyp  ebJquaW  "
+   ],
+   "public": false,
+   "expected": "ebJquaW 1uDHyp"
+  },
+  {
+   "args": [
+    "  V   30hx   ckjUMmT   bCRl1n2   lk   "
+   ],
+   "public": false,
+   "expected": "lk bCRl1n2 ckjUMmT 30hx V"
+  }
+ ]
+}

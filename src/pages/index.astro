@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro'
+import { CATALOG, CATEGORIES } from '../lib/catalog'
+import { AVAILABLE } from '../lib/problems'
+
+const ready = AVAILABLE.size
+---
+<Base
+  title="Code 75 — Practice the LeetCode 75 study plan in Python"
+  description="Work through all 75 problems of the LeetCode 75 study plan in your browser: write Python, run the tests, track your progress. Free, no sign-up."
+>
+  <section class="hero">
+    <h1>Practice the LeetCode&nbsp;75, in your browser</h1>
+    <p>Write Python, run tests instantly, and keep your progress — no account, no install. Your code runs on your own device.</p>
+    <div class="progress" aria-live="polite">
+      <div class="bar"><span id="bar-fill" style="width:0%"></span></div>
+      <span id="progress-text">0 / 75 solved</span>
+    </div>
+    {ready < CATALOG.length && <p class="note">{ready} problems are playable so far; the rest are on the way.</p>}
+  </section>
+
+  {CATEGORIES.map((cat) => (
+    <section class="category">
+      <h2>{cat}</h2>
+      <ol class="list">
+        {CATALOG.filter((p) => p.category === cat).map((p) => (
+          <li class:list={['row', { soon: !AVAILABLE.has(p.slug) }]} data-slug={p.slug}>
+            <span class="status" aria-hidden="true"></span>
+            <span class="num">{p.order}</span>
+            {AVAILABLE.has(p.slug)
+              ? <a class="title" href={`/p/${p.slug}/`}>{p.title}</a>
+              : <span class="title">{p.title}</span>}
+            <span class:list={['chip', p.difficulty]}>{p.difficulty}</span>
+            {!AVAILABLE.has(p.slug) && <span class="soon-tag">Soon</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</Base>
+
+<script>
+  import { getSolved } from '../lib/progress'
+  const solved = getSolved()
+  let count = 0
+  document.querySelectorAll<HTMLElement>('.row').forEach((row) => {
+    if (solved.has(row.dataset.slug!)) {
+      row.classList.add('solved')
+      count++
+    }
+  })
+  document.getElementById('progress-text')!.textContent = `${count} / 75 solved`
+  document.getElementById('bar-fill')!.style.width = `${(count / 75) * 100}%`
+</script>
+
+<style>
+  .hero { padding: 40px 0 16px; }
+  .hero h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .hero p { color: var(--muted); margin: 0 0 18px; max-width: 620px; }
+  .hero .note { font-size: 13px; margin-top: 10px; }
+  .progress { display: flex; align-items: center; gap: 12px; max-width: 460px; font-size: 13px; color: var(--muted); }
+  .bar { flex: 1; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+  .bar span { display: block; height: 100%; background: var(--ok); transition: width 0.4s; }
+  .category { margin-top: 28px; }
+  .category h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 8px; }
+  .list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--border); }
+  .row:first-child { border-top: 0; }
+  .num { width: 22px; color: var(--muted); font: 12px var(--mono); text-align: right; }
+  .title { flex: 1; color: var(--text); font-weight: 500; min-width: 0; }
+  a.title:hover { color: var(--accent); text-decoration: none; }
+  .status { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); flex: none; }
+  .row.solved .status { background: var(--ok); border-color: var(--ok); box-shadow: inset 0 0 0 3px var(--surface); }
+  .row.soon .title { color: var(--muted); }
+  .soon-tag { font-size: 11px; color: var(--muted); border: 1px dashed var(--border); border-radius: 6px; padding: 0 6px; }
+  @media (max-width: 560px) { .soon-tag { display: none; } .row { gap: 10px; padding: 10px 12px; } }
+</style>

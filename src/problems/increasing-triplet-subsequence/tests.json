@@ -1,0 +1,249 @@
+{
+ "cases": [
+  {
+   "args": [
+    [
+     4,
+     1,
+     5,
+     2,
+     6
+    ]
+   ],
+   "public": true,
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     9,
+     7,
+     5,
+     3
+    ]
+   ],
+   "public": true,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     3,
+     8,
+     1,
+     2,
+     0,
+     4
+    ]
+   ],
+   "public": true,
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     1
+    ]
+   ],
+   "public": false,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     1,
+     2
+    ]
+   ],
+   "public": false,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "public": false,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     2,
+     1,
+     5,
+     0,
+     4,
+     6
+    ]
+   ],
+   "public": false,
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     5,
+     4,
+     3,
+     4,
+     5
+    ]
+   ],
+   "public": false,
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     1,
+     2,
+     1,
+     2,
+     1,
+     2
+    ]
+   ],
+   "public": false,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     20,
+     100,
+     10,
+     12,
+     5,
+     13
+    ]
+   ],
+   "public": false,
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     7,
+     2,
+     3,
+     -6
+    ]
+   ],
+   "public": false,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     1,
+     1,
+     -4,
+     -10,
+     -2,
+     3
+    ]
+   ],
+   "public": false,
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     7
+    ]
+   ],
+   "public": false,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     -10,
+     3,
+     -8,
+     -8
+    ]
+   ],
+   "public": false,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     -6,
+     10
+    ]
+   ],
+   "public": false,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     -2,
+     9,
+     8,
+     6,
+     -6
+    ]
+   ],
+   "public": false,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     7,
+     -10,
+     -4,
+     -6,
+     9,
+     1,
+     -4,
+     0
+    ]
+   ],
+   "public": false,
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     -10,
+     4
+    ]
+   ],
+   "public": false,
+   "expected": false
+  },
+  {
+   "args": [
+    [
+     2,
+     -4,
+     2,
+     9
+    ]
+   ],
+   "public": false,
+   "expected": true
+  },
+  {
+   "args": [
+    [
+     2,
+     -6,
+     5,
+     -9
+    ]
+   ],
+   "public": false,
+   "expected": false
+  }
+ ]
+}

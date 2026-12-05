@@ -1,0 +1,164 @@
+{
+ "cases": [
+  {
+   "args": [
+    "cat",
+    "dog"
+   ],
+   "public": true,
+   "expected": "cdaotg"
+  },
+  {
+   "args": [
+    "ab",
+    "wxyz"
+   ],
+   "public": true,
+   "expected": "awbxyz"
+  },
+  {
+   "args": [
+    "hello",
+    "io"
+   ],
+   "public": true,
+   "expected": "hieollo"
+  },
+  {
+   "args": [
+    "a",
+    "b"
+   ],
+   "public": false,
+   "expected": "ab"
+  },
+  {
+   "args": [
+    "a",
+    "bcdef"
+   ],
+   "public": false,
+   "expected": "abcdef"
+  },
+  {
+   "args": [
+    "abcdef",
+    "z"
+   ],
+   "public": false,
+   "expected": "azbcdef"
+  },
+  {
+   "args": [
+    "mjqyfcizsm",
+    "thawpytstdmwonllzhqsqtuslwoapgzxnutxacwndtgcwkcblliawhymslji"
+   ],
+   "public": false,
+   "expected": "mtjhqaywfpcyitzsstmdmwonllzhqsqtuslwoapgzxnutxacwndtgcwkcblliawhymslji"
+  },
+  {
+   "args": [
+    "kexlgwsktotxjfnotgbwgnnzhwgspjonawcrtzkvprpqbbofdudwqqjcavaqrwnlaxildtuexepdumtcebhtkctkvafb",
+    "jpgzzbpztuwlhdygkgkooeq"
+   ],
+   "public": false,
+   "expected": "kjepxglzgzwbspkzttoutwxljhfdnyogtkggbkwogonenqzhwgspjonawcrtzkvprpqbbofdudwqqjcavaqrwnlaxildtuexepdumtcebhtkctkvafb"
+  },
+  {
+   "args": [
+    "itvafhfsmpbfogiailrlbazalzcrkkbmfakjxvpzeldisfrokoghypwjalnpcxd",
+    "rkvvvkdfwohiehhecxi"
+   ],
+   "public": false,
+   "expected": "irtkvvavfvhkfdsfmwpobhfioeghihaeiclxrilbazalzcrkkbmfakjxvpzeldisfrokoghypwjalnpcxd"
+  },
+  {
+   "args": [
+    "gsfivvacregqb",
+    "mfqrjutpgcnhcondvpglbwourebdvdkllzmptmizfxydxf"
+   ],
+   "public": false,
+   "expected": "gmsffqirvjvuatcprgecgnqhbcondvpglbwourebdvdkllzmptmizfxydxf"
+  },
+  {
+   "args": [
+    "qciqfvxutmxvixgjmfhohwapbikolrxmltnzrknyblcgpuqpohjwgzuldsvgoxcudurgtepqjhumqueasaxtjm",
+    "wjhzpvbjkbw"
+   ],
+   "public": false,
+   "expected": "qwcjihqzfpvvxbujtkmbxwvixgjmfhohwapbikolrxmltnzrknyblcgpuqpohjwgzuldsvgoxcudurgtepqjhumqueasaxtjm"
+  },
+  {
+   "args": [
+    "yckdtcweblokwpykprtfkyeduholqmdztfqekjdzilhfumqbhtkdjuffrumzsmuajdsbzmoeaxsausgvispyaq",
+    "fgdubsavvkvbknlikbnpxlmbvxbr"
+   ],
+   "public": false,
+   "expected": "yfcgkddutbcswaevbvlkovkbwkpnylkipkrbtnfpkxylemdbuvhxoblrqmdztfqekjdzilhfumqbhtkdjuffrumzsmuajdsbzmoeaxsausgvispyaq"
+  },
+  {
+   "args": [
+    "nyiqvkkkyi",
+    "isecrjdnoezqwnskldyujaprkgtlxinluluumrlbhgjmpjiehiigshqtrvfpraprdefbyxaqpv"
+   ],
+   "public": false,
+   "expected": "niysieqcvrkjkdknyoiezqwnskldyujaprkgtlxinluluumrlbhgjmpjiehiigshqtrvfpraprdefbyxaqpv"
+  },
+  {
+   "args": [
+    "ozaarqtddzuywghcbrvdnlmgvpvepbbsocihnixwciwivoztuvekniqmnhqflwpisohqihradgazqfhdaoluesqkdfifz",
+    "lphjtmcftvnbzcgbiichiuobljpomtjfpxulqlgtskbwqtyivmojzwhkjkaxdewclqmviylccsxzknbxr"
+   ],
+   "public": false,
+   "expected": "olzpahajrtqmtcdfdtzvunybwzgchgcbbirivcdhnilumogbvlpjvpeopmbtbjsfopcxiuhlnqilxgwtcsikwbiwvqotzytiuvvmeokjnziwqhmknjhkqafxldwepwicsloqhmqviihyrlacdcgsaxzzqkfnhbdxaroluesqkdfifz"
+  },
+  {
+   "args": [
+    "c",
+    "nobihdnhzfpuoda"
+   ],
+   "public": false,
+   "expected": "cnobihdnhzfpuoda"
+  },
+  {
+   "args": [
+    "noerzmaopaflfglkukxnwmrmdwgrqalyycllfvqfhbhtjvxkwmbqwpbijlzcameeblgisrmfndnjszcfegmaehig",
+    "kibhzeuclrhrcbpcpmu"
+   ],
+   "public": false,
+   "expected": "nkoiebrhzzmeauocplarfhlrfcgblpkcupkmxunwmrmdwgrqalyycllfvqfhbhtjvxkwmbqwpbijlzcameeblgisrmfndnjszcfegmaehig"
+  },
+  {
+   "args": [
+    "hqyfimjyftyespblkbeypzylcl",
+    "urbkhhavjlngsxbwracaykrokrkdjgaopiqplvvd"
+   ],
+   "public": false,
+   "expected": "huqrybfkihmhjayvfjtlynegsspxbblwkrbaecyapyzkyrlocklrkdjgaopiqplvvd"
+  },
+  {
+   "args": [
+    "jfurnumkgqehvvsuurttlgoljnqpypmrfjrnucstjilnqywnpxzkihdmpfqcv",
+    "vmxygjkarhpurdsymyreopqswt"
+   ],
+   "public": false,
+   "expected": "jvfmuxryngujmkkagrqhephuvrvdssuyumrytrtelogpoqlsjwntqpypmrfjrnucstjilnqywnpxzkihdmpfqcv"
+  },
+  {
+   "args": [
+    "husimabmelvwwjhfdnbojjnlqbdbkccenytrehiirzafoc",
+    "sappgpplbqbwxesfetaefkertrywjntkoocqftqmoptshybdkcrspypjsjuwebkeimfftslhjwjhfwx"
+   ],
+   "public": false,
+   "expected": "hsuaspipmgapbpmleblqvbwwwxjehsffdentbaoejfjknelrqtbrdybwkjcncteknoyotcrqefhtiqimrozpatfsohcybdkcrspypjsjuwebkeimfftslhjwjhfwx"
+  },
+  {
+   "args": [
+    "fyzetpbmlkpuqlm",
+    "mwapmaokhpofswhntutzgfedddybvtrbabmdobaacrclmtohxvzredeavscztlxyweqzvzfwtxlyyrpibpmasfenfbfbvrjbtbbw"
+   ],
+   "public": false,
+   "expected": "fmywzaeptmpabomklhkppoufqslwmhntutzgfedddybvtrbabmdobaacrclmtohxvzredeavscztlxyweqzvzfwtxlyyrpibpmasfenfbfbvrjbtbbw"
+  }
+ ]
+}

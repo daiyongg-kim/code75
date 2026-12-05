@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base title="About — Code 75" description="Code 75 is a free practice site for the LeetCode 75 study plan: write Python and run tests in your browser.">
+  <article class="prose">
+    <h1>About Code 75</h1>
+    <p>Code 75 is a free place to work through the 75 problems of the LeetCode 75 study plan. Each problem has a short statement, a starter function, examples and a set of hidden tests. You write Python in the editor, press <b>Run</b> to try the examples, and <b>Submit</b> to run every test.</p>
+    <h2>How it works</h2>
+    <ul>
+      <li>Your code runs <b>in your browser</b> with <a href="https://pyodide.org/" rel="noopener">Pyodide</a> (Python compiled to WebAssembly). Nothing you type is sent to a server.</li>
+      <li>Progress and code are saved in your browser's local storage. Clearing site data resets them.</li>
+      <li>The first run downloads Python (about 10 MB); after that it is cached.</li>
+    </ul>
+    <h2>About the problems</h2>
+    <p>Code 75 is <b>unofficial</b> and not affiliated with LeetCode. The problem list follows the public LeetCode 75 study plan, but every statement, example and test here is written independently. Each page links to the original problem so you can also submit there.</p>
+    <p>Spotted a wrong test or a confusing statement? Tell us through the <a href="https://www.thedailyutils.com/contact/">TheDailyUtils contact page</a>.</p>
+  </article>
+</Base>
+<style>
+  .prose { max-width: 720px; padding: 32px 0; }
+  .prose h1 { font-size: 30px; margin: 0 0 14px; }
+  .prose h2 { font-size: 18px; margin-top: 28px; }
+  .prose li { margin: 6px 0; }
+</style>
