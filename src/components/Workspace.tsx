@@ -28,13 +28,25 @@ export default function Workspace({ slug, starter, params, spec, nextHref }: Pro
   const [tab, setTab] = useState(0)
   const saveTimer = useRef<ReturnType<typeof setTimeout>>()
 
+  const edited = useRef(false)
+
   useEffect(() => {
     const saved = loadCode(slug)
     if (saved !== null) setCode(saved)
-    return onReadyChange(setPyReady)
+    // Code synced from another device replaces the editor only if nothing was typed here yet.
+    const onSynced = () => {
+      if (!edited.current) setCode(loadCode(slug) ?? starter)
+    }
+    window.addEventListener('code75:synced', onSynced)
+    const off = onReadyChange(setPyReady)
+    return () => {
+      window.removeEventListener('code75:synced', onSynced)
+      off()
+    }
   }, [slug])
 
   const onChange = (value: string) => {
+    edited.current = true
     setCode(value)
     clearTimeout(saveTimer.current)
     saveTimer.current = setTimeout(() => saveCode(slug, value), 400)

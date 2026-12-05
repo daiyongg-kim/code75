@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "code75-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  // thedailyutils.com is a zone on this account; Wrangler creates the DNS record and certificate.
+  "routes": [{ "pattern": "leetcode-api.thedailyutils.com", "custom_domain": true }],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "code75",
+      // From `wrangler d1 create code75`.
+      "database_id": "REPLACE_ME"
+    }
+  ],
+
+  "vars": {
+    "ALLOWED_ORIGINS": "https://leetcode.thedailyutils.com,https://leetcode.daiyongkim.com,http://localhost:4321",
+    // Public OAuth app id (GitHub → Settings → Developer settings → OAuth Apps → Code 75).
+    "GITHUB_CLIENT_ID": "REPLACE_ME"
+  }
+
+  // Secret: wrangler secret put GITHUB_CLIENT_SECRET
+}

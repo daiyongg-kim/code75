@@ -47,6 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
           <a class="nav-extra" href="/about/">About</a>
           <a class="nav-extra" href="https://www.thedailyutils.com/">TheDailyUtils</a>
         </nav>
+        <div id="account" class="account"></div>
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">◐</button>
       </div>
     </header>
@@ -70,6 +71,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
         try { localStorage.setItem('code75:theme', root.dataset.theme) } catch {}
         window.dispatchEvent(new Event('code75:theme'))
       })
+    </script>
+    <script>
+      import '../lib/account-ui'
     </script>
   </body>
 </html>

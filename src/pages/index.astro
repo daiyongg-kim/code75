@@ -41,16 +41,19 @@ const ready = AVAILABLE.size
 
 <script>
   import { getSolved } from '../lib/progress'
-  const solved = getSolved()
-  let count = 0
-  document.querySelectorAll<HTMLElement>('.row').forEach((row) => {
-    if (solved.has(row.dataset.slug!)) {
-      row.classList.add('solved')
-      count++
-    }
-  })
-  document.getElementById('progress-text')!.textContent = `${count} / 75 solved`
-  document.getElementById('bar-fill')!.style.width = `${(count / 75) * 100}%`
+  function paint() {
+    const solved = getSolved()
+    let count = 0
+    document.querySelectorAll<HTMLElement>('.row').forEach((row) => {
+      const done = solved.has(row.dataset.slug!)
+      row.classList.toggle('solved', done)
+      if (done) count++
+    })
+    document.getElementById('progress-text')!.textContent = `${count} / 75 solved`
+    document.getElementById('bar-fill')!.style.width = `${(count / 75) * 100}%`
+  }
+  paint()
+  window.addEventListener('code75:synced', paint)
 </script>
 
 <style>
