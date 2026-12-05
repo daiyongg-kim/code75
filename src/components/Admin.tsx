@@ -6,7 +6,7 @@ import CodeEditor from './CodeEditor'
 import { CATALOG } from '../lib/catalog'
 import { fillExpected, runCode } from '../runner/client'
 
-const REPO = 'daiyongg-kim/leetcode-daily'
+const REPO = 'daiyongg-kim/code75'
 const BRANCH = 'main'
 const TOKEN_KEY = 'code75:gh-token'
 const FILES = ['description.md', 'meta.json', 'starter.py', 'reference.py', 'tests.json'] as const
