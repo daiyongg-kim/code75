@@ -2,6 +2,10 @@
 - **요청**: leetcode.thedailyutils.com 을 오늘의 문제 리다이렉트 대신 LeetCode 75 를 브라우저에서 푸는 공개 사이트로. 문제를 직접 고칠 관리자 편집 기능도.
 - **결과**: daily 빌드·cron·keepalive 삭제. Astro 7 + React + CodeMirror 6 + Pyodide(v314.0.8, Web Worker, 시간 초과 시 worker 종료). 75문제 카탈로그, 1단계 10문제(Array/String 9 + Move Zeroes) — 설명·테스트는 자체 작성, 문제당 20~22개 테스트(공개 3), `gen-tests.py --check` 10/10. 진도·코드 localStorage. `/admin/`: GitHub fine-grained 토큰으로 문제 파일 로드·편집·Fill/Check(브라우저 Pyodide)·한 커밋 저장. CI 가 배포 전 check. Playwright 로 Run/Submit/오답/무한루프/새로고침/진도/모바일(375px) 확인, reference 미노출 확인.
 
+## 2026-12-04 — leetcode.thedailyutils.com 전환 완료
+- **요청**: leetcode.thedailyutils.com 을 LeetCode 75 풀이 사이트로.
+- **결과**: Cloudflare Redirect Rule `leetcode → leetcode.daiyongkim.com` 삭제, DNS `leetcode` 를 CNAME `daiyongg-kim.github.io`(DNS only)로 변경, Pages 인증서 발급(만료 2027-03-04)·HTTPS 강제. https://leetcode.thedailyutils.com/ 200 확인.
+
 ## 2026-12-04 — leetcode-daily 에서 분리: 새 repo code75
 - **요청**: leetcode.daiyongkim.com 은 오늘의 릿코드 그대로, leetcode.thedailyutils.com 을 LeetCode 75 풀이 사이트로.
 - **결과**: leetcode-daily 의 Code 75 이력을 그대로 가져와 `daiyongg-kim/code75` 로 분리. CNAME·canonical·sitemap → leetcode.thedailyutils.com, 관리자 편집 대상 repo → code75. leetcode-daily 는 오늘의 문제 리다이렉트로 복원.
