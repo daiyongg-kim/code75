@@ -20,7 +20,7 @@
   "vars": {
     "ALLOWED_ORIGINS": "https://leetcode.thedailyutils.com,http://localhost:4321",
     // Public OAuth app id (GitHub → Settings → Developer settings → OAuth Apps → Code 75).
-    "GITHUB_CLIENT_ID": "REPLACE_ME"
+    "GITHUB_CLIENT_ID": "Ov23liH78OJxYBAVWUBk"
   }
 
   // Secret: wrangler secret put GITHUB_CLIENT_SECRET
