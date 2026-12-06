@@ -79,7 +79,11 @@ async function route(request, env, url, allowed) {
   if (pathname === '/sync' && method === 'POST') return sync(request, env)
   const m = pathname.match(/^\/progress\/([^/]+)$/)
   if (m && method === 'PUT') return putProgress(request, env, m[1])
-  if (pathname === '/' && method === 'GET') return json({ ok: true })
+  if (pathname === '/' && method === 'GET') {
+    // The site shows "Sign in" only when this answers ok, so report not-ready until OAuth is configured.
+    const ready = Boolean(env.GITHUB_CLIENT_SECRET) && env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_ID !== 'REPLACE_ME'
+    return json({ ok: Boolean(ready) }, ready ? 200 : 503)
+  }
   throw new HttpError(404, 'Not found')
 }
 
